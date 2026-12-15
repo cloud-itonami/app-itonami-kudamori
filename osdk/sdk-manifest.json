@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kudamori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKudamori",
+  "ontologySha256": "4809f86e779e597d4ff499533dbcafa8a82e48cb12f871f2467ad175fd72c158",
+  "ontologyMetadataSha256": "400eacf0f17ba07e24569775ec088dc59e62100ab0783180476489646f5bb261",
+  "sdkTreeSha256": "9ec4aa289a5d0ed3009247f3ac3808367b76784971072159d574f4b6f70d05bc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4b9c844e073ed1ea1d68d1a5db202c5dc48af06c4a9e95077ba48ad7b2df9121"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cb69e0ef66abb94b55a40652fdddc7b9e0654eff44c56b21385fedbafe72e334"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2d001068113856cbedbe028b31080e9107681501de3cbe91f3a8cef616aa846d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveAtmosphereEntry.ts",
+      "sha256": "7551ab6204d6b6ab7c83bf8e38ab7e1d7fc224d4f9493b76ab90c0192c61c6c4"
+    },
+    {
+      "path": "sdk/ontology/actions/completeInspectionPass.ts",
+      "sha256": "307c84489eb94f3f8c11e1549edb5779d54b8bcdb7c49a192fd048b575525963"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchCrawlerUnit.ts",
+      "sha256": "95fc9592a99aa4c1f39b479c530d8840bf03aaab026c11ff276cb6206e234571"
+    },
+    {
+      "path": "sdk/ontology/actions/launchJettingCampaign.ts",
+      "sha256": "95320c0d071df74ec17260b1f11e121b0662a977e14f160a6297471d23f81dd9"
+    },
+    {
+      "path": "sdk/ontology/actions/recordEffluentHandoff.ts",
+      "sha256": "1fc6aa43f5ed78e6577534e46da5629fc780fccad9799cef138dda36586cf30d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b2ac5c73b1f6fc9b21fb167f031eaea260da990bc09d03b42c19338977011360"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "adc42f95a1a3ee31d54090edffa06b5ead226d27fe6f12076e0c4f686c30752e"
+    },
+    {
+      "path": "sdk/ontology/objects/AtmosphereReading.ts",
+      "sha256": "7b96a8e7e31692fa98ff2d2d54b51fac114337363fe26adeef4bf0ba4d4f1c02"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningCampaign.ts",
+      "sha256": "15798b4bae49ea25361340a87cbe03e99010d87201ce9e99b869b46f89078543"
+    },
+    {
+      "path": "sdk/ontology/objects/EffluentHandoff.ts",
+      "sha256": "22065cf6e65aefead9d680bda5acedfa58ab3a8e61cb920926719da6af2a6816"
+    },
+    {
+      "path": "sdk/ontology/objects/PipeCrawler.ts",
+      "sha256": "f022faa62a86380ccda936cca5b4dbe986863682d8337ca3a02dcb5bce16fb9f"
+    },
+    {
+      "path": "sdk/ontology/objects/PipeInspection.ts",
+      "sha256": "f3b3d04fcd63854e22dc3d0ef493bc96b249d82d3668f3265786d861a43bc142"
+    },
+    {
+      "path": "sdk/ontology/objects/PipeSegment.ts",
+      "sha256": "d5abaa0698615b935036c48bd786af5a0234a5d66babaa0616109132f0a5be73"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
