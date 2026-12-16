@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchCrawlerUnit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    batteryLevelPct: {
-      displayName: 'BatteryLevelPct';
+    batteryLevelPercent: {
+      displayName: 'BatteryLevelPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     crawlerId: {
       displayName: 'CrawlerId';
@@ -59,23 +65,35 @@ export namespace dispatchCrawlerUnit {
       nullable: false;
       type: 'string';
     };
-    isOperational: {
-      displayName: 'IsOperational';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastMaintenanceTs: {
-      displayName: 'LastMaintenanceTs';
+    jetPressureBar: {
+      displayName: 'JetPressureBar';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    lastMaintenanceAt: {
+      displayName: 'LastMaintenanceAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    tankWaterLitres: {
-      displayName: 'TankWaterLitres';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,12 @@ export namespace dispatchCrawlerUnit {
   };
 
   /**
-   * Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch.
+   * Dispatches a crawler unit to a target pipe segment for cleaning operations.
    */
   export interface Params {
-    readonly batteryLevelPct: ActionParam.PrimitiveType<'double'>;
+    readonly batteryLevelPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly crawlerId: ActionParam.PrimitiveType<'string'>;
 
@@ -111,11 +131,15 @@ export namespace dispatchCrawlerUnit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastMaintenanceTs?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly jetPressureBar?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly tankWaterLitres?: ActionParam.PrimitiveType<'double'> | null;
+    readonly lastMaintenanceAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace dispatchCrawlerUnit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch.
+     * Dispatches a crawler unit to a target pipe segment for cleaning operations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchCrawlerUnit.Params,
@@ -140,13 +164,14 @@ export namespace dispatchCrawlerUnit {
 }
 
 /**
- * Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch.
+ * Dispatches a crawler unit to a target pipe segment for cleaning operations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} batteryLevelPct
+ * @param {ActionParam.PrimitiveType<"double">} batteryLevelPercent
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} crawlerId
  * @param {ActionParam.PrimitiveType<"string">} crawlerModel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -154,16 +179,18 @@ export namespace dispatchCrawlerUnit {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastMaintenanceTs]
- * @param {ActionParam.PrimitiveType<"double">} [tankWaterLitres]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"double">} [jetPressureBar]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastMaintenanceAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchCrawlerUnit extends ActionDefinition<dispatchCrawlerUnit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchCrawlerUnit';
-    description: 'Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch.';
+    description: 'Dispatches a crawler unit to a target pipe segment for cleaning operations.';
     displayName: 'Dispatch Crawler Unit';
     modifiedEntities: {
       PipeCrawler: {

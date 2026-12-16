@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningCampaign } from './CleaningCampaign.js';
+import type { PipeSegment } from './PipeSegment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +17,8 @@ import type {
 
 export namespace PipeCrawler {
   export type PropertyKeys =
-    | 'batteryLevelPct'
+    | 'batteryLevelPercent'
+    | 'canonicalTargetId'
     | 'crawlerId'
     | 'crawlerModel'
     | 'createdAt'
@@ -25,23 +26,31 @@ export namespace PipeCrawler {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceTs'
-    | 'tankWaterLitres'
+    | 'isDeployed'
+    | 'jetPressureBar'
+    | 'lastMaintenanceAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executedCampaigns: CleaningCampaign.ObjectSet;
+    readonly deployedSegments: PipeSegment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevelPct'
+     *   display name: 'BatteryLevelPercent'
      */
-    readonly batteryLevelPct: $PropType['double'] | undefined;
+    readonly batteryLevelPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +96,33 @@ export namespace PipeCrawler {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'IsDeployed'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceTs'
+     *   display name: 'JetPressureBar'
      */
-    readonly lastMaintenanceTs: $PropType['timestamp'] | undefined;
+    readonly jetPressureBar: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TankWaterLitres'
+     *   display name: 'LastMaintenanceAt'
      */
-    readonly tankWaterLitres: $PropType['double'] | undefined;
+    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface PipeCrawler extends $ObjectTypeDefinition {
     strictProps: PipeCrawler.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipeCrawler';
-    description: 'An electric, tazuna-teleoperable in-pipe crawler robot used for navigation and hydro-jetting operations.';
+    description: 'An electric, teleoperable in-pipe crawler robot used for navigation and hydro-jetting.';
     displayName: 'Pipe Crawler Unit';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface PipeCrawler extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executedCampaigns: $ObjectMetadata.Link<CleaningCampaign, true>;
+      deployedSegments: $ObjectMetadata.Link<PipeSegment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,15 @@ export interface PipeCrawler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevelPct'
+       *   display name: 'BatteryLevelPercent'
        */
-      batteryLevelPct: $PropertyDef<'double', 'nullable', 'single'>;
+      batteryLevelPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +243,33 @@ export interface PipeCrawler extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'IsDeployed'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceTs'
+       *   display name: 'JetPressureBar'
        */
-      lastMaintenanceTs: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      jetPressureBar: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TankWaterLitres'
+       *   display name: 'LastMaintenanceAt'
        */
-      tankWaterLitres: $PropertyDef<'double', 'nullable', 'single'>;
+      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

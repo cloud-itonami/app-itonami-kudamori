@@ -23,6 +23,18 @@ export namespace launchJettingCampaign {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +65,23 @@ export namespace launchJettingCampaign {
       nullable: false;
       type: 'string';
     };
-    nozzleDiameterMm: {
-      displayName: 'NozzleDiameterMm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     plannedDurationMin: {
       displayName: 'PlannedDurationMin';
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     startedAt: {
       displayName: 'StartedAt';
@@ -92,12 +110,16 @@ export namespace launchJettingCampaign {
   };
 
   /**
-   * Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp.
+   * Initiates a hydro-jetting campaign against targeted pipe segments.
    */
   export interface Params {
     readonly campaignId: ActionParam.PrimitiveType<'string'>;
 
     readonly campaignStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,9 +131,11 @@ export namespace launchJettingCampaign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly nozzleDiameterMm?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly plannedDurationMin?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace launchJettingCampaign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp.
+     * Initiates a hydro-jetting campaign against targeted pipe segments.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: launchJettingCampaign.Params,
@@ -140,7 +164,7 @@ export namespace launchJettingCampaign {
 }
 
 /**
- * Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp.
+ * Initiates a hydro-jetting campaign against targeted pipe segments.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,13 +172,16 @@ export namespace launchJettingCampaign {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} campaignId
  * @param {ActionParam.PrimitiveType<"string">} campaignStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [nozzleDiameterMm]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} [plannedDurationMin]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"double">} targetPressureBar
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace launchJettingCampaign {
 export interface launchJettingCampaign extends ActionDefinition<launchJettingCampaign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'launchJettingCampaign';
-    description: 'Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp.';
+    description: 'Initiates a hydro-jetting campaign against targeted pipe segments.';
     displayName: 'Launch Jetting Campaign';
     modifiedEntities: {
       CleaningCampaign: {

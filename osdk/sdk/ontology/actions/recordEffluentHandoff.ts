@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordEffluentHandoff {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,35 +53,41 @@ export namespace recordEffluentHandoff {
       nullable: false;
       type: 'string';
     };
+    handedOffAt: {
+      displayName: 'HandedOffAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    handoffDestination: {
+      displayName: 'HandoffDestination';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     handoffId: {
       displayName: 'HandoffId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    handoffTimestamp: {
-      displayName: 'HandoffTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    isApproved: {
-      displayName: 'IsApproved';
+    isHandoffComplete: {
+      displayName: 'IsHandoffComplete';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    phLevel: {
-      displayName: 'PhLevel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    solidContentPct: {
-      displayName: 'SolidContentPct';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace recordEffluentHandoff {
   };
 
   /**
-   * Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics.
+   * Records the transfer of captured effluent to the wastewater treatment destination.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly effluentVolumeLitres: ActionParam.PrimitiveType<'double'>;
@@ -107,15 +121,17 @@ export namespace recordEffluentHandoff {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly handedOffAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly handoffDestination: ActionParam.PrimitiveType<'string'>;
+
     readonly handoffId: ActionParam.PrimitiveType<'string'>;
 
-    readonly handoffTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isHandoffComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phLevel?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly solidContentPct: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace recordEffluentHandoff {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics.
+     * Records the transfer of captured effluent to the wastewater treatment destination.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordEffluentHandoff.Params,
@@ -140,30 +156,32 @@ export namespace recordEffluentHandoff {
 }
 
 /**
- * Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics.
+ * Records the transfer of captured effluent to the wastewater treatment destination.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} effluentVolumeLitres
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [handedOffAt]
+ * @param {ActionParam.PrimitiveType<"string">} handoffDestination
  * @param {ActionParam.PrimitiveType<"string">} handoffId
- * @param {ActionParam.PrimitiveType<"timestamp">} [handoffTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"double">} [phLevel]
- * @param {ActionParam.PrimitiveType<"double">} solidContentPct
+ * @param {ActionParam.PrimitiveType<"boolean">} [isHandoffComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordEffluentHandoff extends ActionDefinition<recordEffluentHandoff.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordEffluentHandoff';
-    description: 'Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics.';
+    description: 'Records the transfer of captured effluent to the wastewater treatment destination.';
     displayName: 'Record Effluent Handoff';
     modifiedEntities: {
       EffluentHandoff: {

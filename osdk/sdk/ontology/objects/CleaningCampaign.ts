@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PipeSegment } from './PipeSegment.js';
-import type { PipeCrawler } from './PipeCrawler.js';
 import type { EffluentHandoff } from './EffluentHandoff.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -21,20 +20,22 @@ export namespace CleaningCampaign {
   export type PropertyKeys =
     | 'campaignId'
     | 'campaignStatus'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nozzleDiameterMm'
+    | 'ontologyVerificationState'
     | 'plannedDurationMin'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'targetPressureBar'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crawler: $SingleLinkAccessor<PipeCrawler>;
     readonly effluentHandoffs: EffluentHandoff.ObjectSet;
     readonly targetedSegments: PipeSegment.ObjectSet;
   }
@@ -52,6 +53,18 @@ export namespace CleaningCampaign {
      *   display name: 'CampaignStatus'
      */
     readonly campaignStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +98,21 @@ export namespace CleaningCampaign {
     /**
      *   property status: active
      *
-     *   display name: 'NozzleDiameterMm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nozzleDiameterMm: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PlannedDurationMin'
      */
     readonly plannedDurationMin: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +167,7 @@ export interface CleaningCampaign extends $ObjectTypeDefinition {
     strictProps: CleaningCampaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CleaningCampaign';
-    description: 'A planned or in-progress hydro-jetting campaign targeting one or more pipe segments for blockage removal.';
+    description: 'A hydro-jetting campaign targeting one or more pipe segments for blockage removal.';
     displayName: 'Cleaning Campaign';
     icon: {
       type: 'blueprint';
@@ -157,13 +176,12 @@ export interface CleaningCampaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crawler: $ObjectMetadata.Link<PipeCrawler, false>;
       effluentHandoffs: $ObjectMetadata.Link<EffluentHandoff, true>;
       targetedSegments: $ObjectMetadata.Link<PipeSegment, true>;
     };
@@ -183,6 +201,18 @@ export interface CleaningCampaign extends $ObjectTypeDefinition {
        *   display name: 'CampaignStatus'
        */
       campaignStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +246,21 @@ export interface CleaningCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NozzleDiameterMm'
+       *   display name: 'OntologyVerificationState'
        */
-      nozzleDiameterMm: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PlannedDurationMin'
        */
       plannedDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
