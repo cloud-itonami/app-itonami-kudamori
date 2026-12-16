@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeInspectionPass {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blockageSeverity: {
-      displayName: 'BlockageSeverity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +22,12 @@ export namespace completeInspectionPass {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    defectCount: {
+      displayName: 'DefectCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,11 +53,11 @@ export namespace completeInspectionPass {
       nullable: false;
       type: 'string';
     };
-    inspectionDurationMin: {
-      displayName: 'InspectionDurationMin';
+    inspectedAt: {
+      displayName: 'InspectedAt';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'timestamp';
     };
     inspectionId: {
       displayName: 'InspectionId';
@@ -59,23 +65,29 @@ export namespace completeInspectionPass {
       nullable: false;
       type: 'string';
     };
-    inspectionTimestamp: {
-      displayName: 'InspectionTimestamp';
+    inspectionNotes: {
+      displayName: 'InspectionNotes';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    requiresJetting: {
-      displayName: 'RequiresJetting';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    structuralIntegrityScore: {
-      displayName: 'StructuralIntegrityScore';
+    inspectionResult: {
+      displayName: 'InspectionResult';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,14 @@ export namespace completeInspectionPass {
   };
 
   /**
-   * Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required.
+   * Marks an inspection pass as completed and records the final result and defect count.
    */
   export interface Params {
-    readonly blockageSeverity: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly defectCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +121,17 @@ export namespace completeInspectionPass {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectionDurationMin?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly inspectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly inspectionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly inspectionNotes?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresJetting?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly inspectionResult: ActionParam.PrimitiveType<'string'>;
 
-    readonly structuralIntegrityScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace completeInspectionPass {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required.
+     * Marks an inspection pass as completed and records the final result and defect count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeInspectionPass.Params,
@@ -140,30 +156,32 @@ export namespace completeInspectionPass {
 }
 
 /**
- * Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required.
+ * Marks an inspection pass as completed and records the final result and defect count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} blockageSeverity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} defectCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [inspectionDurationMin]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [inspectedAt]
  * @param {ActionParam.PrimitiveType<"string">} inspectionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [inspectionTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresJetting]
- * @param {ActionParam.PrimitiveType<"double">} structuralIntegrityScore
+ * @param {ActionParam.PrimitiveType<"string">} [inspectionNotes]
+ * @param {ActionParam.PrimitiveType<"string">} inspectionResult
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeInspectionPass extends ActionDefinition<completeInspectionPass.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeInspectionPass';
-    description: 'Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required.';
+    description: 'Marks an inspection pass as completed and records the final result and defect count.';
     displayName: 'Complete Inspection Pass';
     modifiedEntities: {
       PipeInspection: {

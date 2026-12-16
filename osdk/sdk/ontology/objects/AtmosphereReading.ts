@@ -17,6 +17,7 @@ import type {
 
 export namespace AtmosphereReading {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'carbonMonoxidePpm'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,10 +25,12 @@ export namespace AtmosphereReading {
     | 'executionMode'
     | 'governanceStatus'
     | 'hydrogenSulfidePpm'
-    | 'methanePpm'
-    | 'oxygenPpm'
+    | 'isEntryPermitted'
+    | 'methanePercent'
+    | 'ontologyVerificationState'
+    | 'oxygenPercent'
     | 'readingId'
-    | 'temperatureCelsius'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -36,6 +39,12 @@ export namespace AtmosphereReading {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +90,27 @@ export namespace AtmosphereReading {
     /**
      *   property status: active
      *
-     *   display name: 'MethanePpm'
+     *   display name: 'IsEntryPermitted'
      */
-    readonly methanePpm: $PropType['double'] | undefined;
+    readonly isEntryPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OxygenPpm'
+     *   display name: 'MethanePercent'
      */
-    readonly oxygenPpm: $PropType['double'] | undefined;
+    readonly methanePercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OxygenPercent'
+     */
+    readonly oxygenPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +120,9 @@ export namespace AtmosphereReading {
     /**
      *   property status: active
      *
-     *   display name: 'TemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly temperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface AtmosphereReading extends $ObjectTypeDefinition {
     strictProps: AtmosphereReading.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AtmosphereReading';
-    description: 'A sensor-captured atmospheric measurement taken inside a pipe segment prior to or during crawler entry.';
+    description: 'A sensor-captured atmospheric measurement taken inside a pipe segment prior to entry.';
     displayName: 'Atmosphere Reading';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface AtmosphereReading extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       pipeSegment: $ObjectMetadata.Link<PipeSegment, false>;
@@ -165,6 +186,12 @@ export interface AtmosphereReading extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +237,27 @@ export interface AtmosphereReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MethanePpm'
+       *   display name: 'IsEntryPermitted'
        */
-      methanePpm: $PropertyDef<'double', 'nullable', 'single'>;
+      isEntryPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OxygenPpm'
+       *   display name: 'MethanePercent'
        */
-      oxygenPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      methanePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OxygenPercent'
+       */
+      oxygenPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +267,9 @@ export interface AtmosphereReading extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      temperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

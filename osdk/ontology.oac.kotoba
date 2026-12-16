@@ -6,76 +6,69 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kudamori")
   (:iri-base "https://itonami.cloud/ns/kudamori-pipe-cleaning#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kudamori-pipe-cleaning/PipeSegment
     (:extends [:kotoba/Resource])
-    (:implements [:kudamori-pipe-cleaning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kudamori-pipe-cleaning/entityId)
-    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/segmentId :kudamori-pipe-cleaning/pipeDiameterMm :kudamori-pipe-cleaning/pipeLengthM :kudamori-pipe-cleaning/pipeMaterial :kudamori-pipe-cleaning/pipeDepthM :kudamori-pipe-cleaning/lastInspectionTs])
-    (:invariant "Entry is approved only when oxygenPpm >= 19.5, hydrogenSulfidePpm < 10, methanePpm < 5, and carbonMonoxidePpm < 35.")
-    (:meaning "Safety gatekeeper that evaluates atmospheric conditions before permitting crawler entry into confined pipe spaces."))
+    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/segmentId :kudamori-pipe-cleaning/pipeDiameterMm :kudamori-pipe-cleaning/pipeLengthM :kudamori-pipe-cleaning/pipeMaterial :kudamori-pipe-cleaning/blockageSeverity :kudamori-pipe-cleaning/lastInspectionAt])
+    (:invariant "Entry is permitted only when oxygenPercent >= 19.5 AND hydrogenSulfidePpm < 10 AND methanePercent < 5 AND carbonMonoxidePpm < 35.")
+    (:meaning "Safety gatekeeper that evaluates atmospheric readings and permits or denies pipe entry based on gas concentration thresholds."))
 
   (class :kudamori-pipe-cleaning/AtmosphereReading
     (:extends [:kotoba/Resource])
-    (:implements [:kudamori-pipe-cleaning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kudamori-pipe-cleaning/entityId)
-    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/readingId :kudamori-pipe-cleaning/oxygenPpm :kudamori-pipe-cleaning/hydrogenSulfidePpm :kudamori-pipe-cleaning/methanePpm :kudamori-pipe-cleaning/carbonMonoxidePpm :kudamori-pipe-cleaning/temperatureCelsius])
-    (:invariant "The crawler cannot be dispatched to a segment with pipeDiameterMm below the crawler's minimum clearance.")
-    (:meaning "Navigation controller that maps pipe topology and guides the crawler through the sewer network using pipe segment geometry."))
-
-  (class :kudamori-pipe-cleaning/CleaningCampaign
-    (:extends [:kotoba/Resource])
-    (:implements [:kudamori-pipe-cleaning/DomainGovernedArtifact])
-    (:primary-key :kudamori-pipe-cleaning/entityId)
-    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/campaignId :kudamori-pipe-cleaning/campaignStatus :kudamori-pipe-cleaning/targetPressureBar :kudamori-pipe-cleaning/nozzleDiameterMm :kudamori-pipe-cleaning/plannedDurationMin :kudamori-pipe-cleaning/startedAt])
-    (:invariant "Target pressure must not exceed 1.5 times the rated maximum pressure of the nozzle assembly.")
-    (:meaning "Pressure-safe hydro-jetting controller that regulates nozzle pressure and water flow during blockage removal."))
+    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/readingId :kudamori-pipe-cleaning/oxygenPercent :kudamori-pipe-cleaning/hydrogenSulfidePpm :kudamori-pipe-cleaning/methanePercent :kudamori-pipe-cleaning/carbonMonoxidePpm :kudamori-pipe-cleaning/isEntryPermitted])
+    (:invariant "A crawler may only be deployed on a PipeSegment whose isActive is true and whose blockageSeverity is not 'none'.")
+    (:meaning "Navigation controller that maps crawler position within the pipe network and routes the unit along the segment graph."))
 
   (class :kudamori-pipe-cleaning/PipeCrawler
     (:extends [:kotoba/Resource])
-    (:implements [:kudamori-pipe-cleaning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kudamori-pipe-cleaning/entityId)
-    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/crawlerId :kudamori-pipe-cleaning/crawlerModel :kudamori-pipe-cleaning/batteryLevelPct :kudamori-pipe-cleaning/tankWaterLitres :kudamori-pipe-cleaning/isOperational :kudamori-pipe-cleaning/lastMaintenanceTs])
-    (:invariant "Effluent handoff is rejected if solidContentPct exceeds 15% or pHLevel is outside the range 6.0 to 9.5.")
-    (:meaning "Interface between kudamori cleaning output and the mizuho wastewater treatment intake for effluent transfer."))
-
-  (class :kudamori-pipe-cleaning/EffluentHandoff
-    (:extends [:kotoba/Resource])
-    (:implements [:kudamori-pipe-cleaning/DomainGovernedArtifact])
-    (:primary-key :kudamori-pipe-cleaning/entityId)
-    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/handoffId :kudamori-pipe-cleaning/effluentVolumeLitres :kudamori-pipe-cleaning/solidContentPct :kudamori-pipe-cleaning/phLevel :kudamori-pipe-cleaning/handoffTimestamp :kudamori-pipe-cleaning/isApproved])
-    (:invariant "An inspection is valid only if it covers the full pipeLengthM of the target segment.")
-    (:meaning "Assessment module that evaluates pipe segment condition and determines cleaning requirements."))
+    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/crawlerId :kudamori-pipe-cleaning/crawlerModel :kudamori-pipe-cleaning/batteryLevelPercent :kudamori-pipe-cleaning/jetPressureBar :kudamori-pipe-cleaning/isDeployed :kudamori-pipe-cleaning/lastMaintenanceAt])
+    (:invariant "jetPressureBar must never exceed targetPressureBar by more than 15 percent during active campaign execution.")
+    (:meaning "Hydro-jetting pressure regulator that maintains target pressure and monitors for over-pressure conditions."))
 
   (class :kudamori-pipe-cleaning/PipeInspection
     (:extends [:kotoba/Resource])
-    (:implements [:kudamori-pipe-cleaning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kudamori-pipe-cleaning/entityId)
-    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/inspectionId :kudamori-pipe-cleaning/blockageSeverity :kudamori-pipe-cleaning/structuralIntegrityScore :kudamori-pipe-cleaning/inspectionDurationMin :kudamori-pipe-cleaning/inspectionTimestamp :kudamori-pipe-cleaning/requiresJetting])
+    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/inspectionId :kudamori-pipe-cleaning/inspectionResult :kudamori-pipe-cleaning/defectCount :kudamori-pipe-cleaning/inspectionNotes :kudamori-pipe-cleaning/inspectedAt])
+    (:invariant "A CleaningCampaign cannot be marked completed unless all associated EffluentHandoff records have isHandoffComplete set to true.")
+    (:meaning "Tracks effluent volume and ensures complete handoff to the wastewater treatment system before campaign closure."))
+
+  (class :kudamori-pipe-cleaning/CleaningCampaign
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kudamori-pipe-cleaning/entityId)
+    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/campaignId :kudamori-pipe-cleaning/campaignStatus :kudamori-pipe-cleaning/targetPressureBar :kudamori-pipe-cleaning/plannedDurationMin :kudamori-pipe-cleaning/startedAt :kudamori-pipe-cleaning/completedAt])
+    (:invariant "A PipeSegment with inspectionResult 'fail' and defectCount > 0 must not be targeted by a CleaningCampaign until re-inspection yields 'pass'")
+    (:meaning "Validates inspection results and determines whether a pipe segment qualifies for cleaning or requires repair."))
+
+  (class :kudamori-pipe-cleaning/EffluentHandoff
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kudamori-pipe-cleaning/entityId)
+    (:required [:kudamori-pipe-cleaning/entityId :kudamori-pipe-cleaning/handoffId :kudamori-pipe-cleaning/effluentVolumeLitres :kudamori-pipe-cleaning/handoffDestination :kudamori-pipe-cleaning/isHandoffComplete :kudamori-pipe-cleaning/handedOffAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An inspection pass through a pipe segment to assess blockage, structural integrity, and cleaning readiness."))
+    (:meaning "A record documenting the transfer of captured effluent from the cleaning operation to the wastewater treatment system."))
 
   (relation :kudamori-pipe-cleaning/segmentHasAtmosphereReading
     (:from :kudamori-pipe-cleaning/PipeSegment)
     (:to :kudamori-pipe-cleaning/AtmosphereReading)
-    (:foreign-key :kudamori-pipe-cleaning/entityId))
-
-  (relation :kudamori-pipe-cleaning/campaignTargetsSegment
-    (:from :kudamori-pipe-cleaning/CleaningCampaign)
-    (:to :kudamori-pipe-cleaning/PipeSegment)
-    (:foreign-key :kudamori-pipe-cleaning/entityId))
-
-  (relation :kudamori-pipe-cleaning/crawlerExecutesCampaign
-    (:from :kudamori-pipe-cleaning/PipeCrawler)
-    (:to :kudamori-pipe-cleaning/CleaningCampaign)
-    (:foreign-key :kudamori-pipe-cleaning/entityId))
-
-  (relation :kudamori-pipe-cleaning/campaignProducesHandoff
-    (:from :kudamori-pipe-cleaning/CleaningCampaign)
-    (:to :kudamori-pipe-cleaning/EffluentHandoff)
     (:foreign-key :kudamori-pipe-cleaning/entityId))
 
   (relation :kudamori-pipe-cleaning/segmentHasInspection
@@ -83,34 +76,61 @@
     (:to :kudamori-pipe-cleaning/PipeInspection)
     (:foreign-key :kudamori-pipe-cleaning/entityId))
 
+  (relation :kudamori-pipe-cleaning/crawlerDeployedOnSegment
+    (:from :kudamori-pipe-cleaning/PipeCrawler)
+    (:to :kudamori-pipe-cleaning/PipeSegment)
+    (:foreign-key :kudamori-pipe-cleaning/entityId))
+
+  (relation :kudamori-pipe-cleaning/campaignTargetsSegment
+    (:from :kudamori-pipe-cleaning/CleaningCampaign)
+    (:to :kudamori-pipe-cleaning/PipeSegment)
+    (:foreign-key :kudamori-pipe-cleaning/entityId))
+
+  (relation :kudamori-pipe-cleaning/campaignProducesHandoff
+    (:from :kudamori-pipe-cleaning/CleaningCampaign)
+    (:to :kudamori-pipe-cleaning/EffluentHandoff)
+    (:foreign-key :kudamori-pipe-cleaning/entityId))
+
+  (cross-relation :kudamori-pipe-cleaning/kudamoriPipeCleaningToRepositoryAnchor
+    (:from :kudamori-pipe-cleaning/PipeSegment)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kudamori-pipe-cleaning/repositoryAnchorId))
+
+  (cross-relation :kudamori-pipe-cleaning/kudamoriPipeCleaningToCanonicalParent
+    (:from :kudamori-pipe-cleaning/PipeSegment)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kudamori-pipe-cleaning/canonicalTargetId))
+
   (action :kudamori-pipe-cleaning/approve-atmosphere-entry
     (:target :kudamori-pipe-cleaning/AtmosphereReading)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment."))
-
-  (action :kudamori-pipe-cleaning/launch-jetting-campaign
-    (:target :kudamori-pipe-cleaning/CleaningCampaign)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp."))
+    (:meaning "Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits."))
 
   (action :kudamori-pipe-cleaning/complete-inspection-pass
     (:target :kudamori-pipe-cleaning/PipeInspection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required."))
-
-  (action :kudamori-pipe-cleaning/record-effluent-handoff
-    (:target :kudamori-pipe-cleaning/EffluentHandoff)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics."))
+    (:meaning "Marks an inspection pass as completed and records the final result and defect count."))
 
   (action :kudamori-pipe-cleaning/dispatch-crawler-unit
     (:target :kudamori-pipe-cleaning/PipeCrawler)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch."))
+    (:meaning "Dispatches a crawler unit to a target pipe segment for cleaning operations."))
+
+  (action :kudamori-pipe-cleaning/launch-jetting-campaign
+    (:target :kudamori-pipe-cleaning/CleaningCampaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a hydro-jetting campaign against targeted pipe segments."))
+
+  (action :kudamori-pipe-cleaning/record-effluent-handoff
+    (:target :kudamori-pipe-cleaning/EffluentHandoff)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the transfer of captured effluent to the wastewater treatment destination."))
 
 )

@@ -17,25 +17,33 @@ import type {
 
 export namespace EffluentHandoff {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effluentVolumeLitres'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'handedOffAt'
+    | 'handoffDestination'
     | 'handoffId'
-    | 'handoffTimestamp'
-    | 'isApproved'
-    | 'phLevel'
-    | 'solidContentPct'
+    | 'isHandoffComplete'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaign: $SingleLinkAccessor<CleaningCampaign>;
+    readonly cleaningCampaign: $SingleLinkAccessor<CleaningCampaign>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +83,39 @@ export namespace EffluentHandoff {
     /**
      *   property status: active
      *
+     *   display name: 'HandedOffAt'
+     */
+    readonly handedOffAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'HandoffDestination'
+     */
+    readonly handoffDestination: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'HandoffId'
      */
     readonly handoffId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandoffTimestamp'
+     *   display name: 'IsHandoffComplete'
      */
-    readonly handoffTimestamp: $PropType['timestamp'] | undefined;
+    readonly isHandoffComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phLevel: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SolidContentPct'
-     */
-    readonly solidContentPct: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface EffluentHandoff extends $ObjectTypeDefinition {
     strictProps: EffluentHandoff.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EffluentHandoff';
-    description: 'A record documenting the transfer of cleaning effluent from kudamori back to the mizuho wastewater treatment system.';
+    description: 'A record documenting the transfer of captured effluent from the cleaning operation to the wastewater treatment system.';
     displayName: 'Effluent Handoff Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface EffluentHandoff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaign: $ObjectMetadata.Link<CleaningCampaign, false>;
+      cleaningCampaign: $ObjectMetadata.Link<CleaningCampaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +224,39 @@ export interface EffluentHandoff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HandedOffAt'
+       */
+      handedOffAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'HandoffDestination'
+       */
+      handoffDestination: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'HandoffId'
        */
       handoffId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandoffTimestamp'
+       *   display name: 'IsHandoffComplete'
        */
-      handoffTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isHandoffComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      phLevel: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SolidContentPct'
-       */
-      solidContentPct: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kudamori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objPipeSegment = defineObject({
   apiName: "PipeSegment",
   displayName: "Pipe Segment",
   pluralDisplayName: "Pipe Segments",
-  description: "A discrete section of the sewer or confined-space pipe network that the kudamori crawler can navigate and clean.",
+  description: "A discrete section of the sewer or confined-space pipe network eligible for robotic cleaning.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,12 +138,15 @@ export const objPipeSegment = defineObject({
     pipeDiameterMm: int(),
     pipeLengthM: dbl(),
     pipeMaterial: str(),
-    pipeDepthM: dbl(),
-    lastInspectionTs: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    blockageSeverity: str(),
+    lastInspectionAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,47 +156,25 @@ export const objAtmosphereReading = defineObject({
   apiName: "AtmosphereReading",
   displayName: "Atmosphere Reading",
   pluralDisplayName: "Atmosphere Readings",
-  description: "A sensor-captured atmospheric measurement taken inside a pipe segment prior to or during crawler entry.",
+  description: "A sensor-captured atmospheric measurement taken inside a pipe segment prior to entry.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     readingId: str(),
-    oxygenPpm: dbl(),
+    oxygenPercent: dbl(),
     hydrogenSulfidePpm: dbl(),
-    methanePpm: dbl(),
+    methanePercent: dbl(),
     carbonMonoxidePpm: dbl(),
-    temperatureCelsius: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCleaningCampaign = defineObject({
-  apiName: "CleaningCampaign",
-  displayName: "Cleaning Campaign",
-  pluralDisplayName: "Cleaning Campaigns",
-  description: "A planned or in-progress hydro-jetting campaign targeting one or more pipe segments for blockage removal.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    campaignId: str(),
-    campaignStatus: str(),
-    targetPressureBar: dbl(),
-    nozzleDiameterMm: int(),
-    plannedDurationMin: int(),
-    startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isEntryPermitted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,7 +184,7 @@ export const objPipeCrawler = defineObject({
   apiName: "PipeCrawler",
   displayName: "Pipe Crawler Unit",
   pluralDisplayName: "Pipe Crawler Units",
-  description: "An electric, tazuna-teleoperable in-pipe crawler robot used for navigation and hydro-jetting operations.",
+  description: "An electric, teleoperable in-pipe crawler robot used for navigation and hydro-jetting.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -167,14 +192,72 @@ export const objPipeCrawler = defineObject({
     entityId: str(),
     crawlerId: str(),
     crawlerModel: str(),
-    batteryLevelPct: dbl(),
-    tankWaterLitres: dbl(),
-    isOperational: bool(),
-    lastMaintenanceTs: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    batteryLevelPercent: dbl(),
+    jetPressureBar: dbl(),
+    isDeployed: bool(),
+    lastMaintenanceAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPipeInspection = defineObject({
+  apiName: "PipeInspection",
+  displayName: "Pipe Inspection Pass",
+  pluralDisplayName: "Pipe Inspection Passes",
+  description: "A recorded inspection pass of a pipe segment, including visual and sensor data.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    inspectionId: str(),
+    inspectionResult: str(),
+    defectCount: int(),
+    inspectionNotes: str(),
+    inspectedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCleaningCampaign = defineObject({
+  apiName: "CleaningCampaign",
+  displayName: "Cleaning Campaign",
+  pluralDisplayName: "Cleaning Campaigns",
+  description: "A hydro-jetting campaign targeting one or more pipe segments for blockage removal.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    campaignId: str(),
+    campaignStatus: str(),
+    targetPressureBar: dbl(),
+    plannedDurationMin: int(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,7 +267,7 @@ export const objEffluentHandoff = defineObject({
   apiName: "EffluentHandoff",
   displayName: "Effluent Handoff Record",
   pluralDisplayName: "Effluent Handoff Records",
-  description: "A record documenting the transfer of cleaning effluent from kudamori back to the mizuho wastewater treatment system.",
+  description: "A record documenting the transfer of captured effluent from the cleaning operation to the wastewater treatment system.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -192,39 +275,16 @@ export const objEffluentHandoff = defineObject({
     entityId: str(),
     handoffId: str(),
     effluentVolumeLitres: dbl(),
-    solidContentPct: dbl(),
-    phLevel: dbl(),
-    handoffTimestamp: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPipeInspection = defineObject({
-  apiName: "PipeInspection",
-  displayName: "Pipe Inspection",
-  pluralDisplayName: "Pipe Inspections",
-  description: "An inspection pass through a pipe segment to assess blockage, structural integrity, and cleaning readiness.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    inspectionId: str(),
-    blockageSeverity: str(),
-    structuralIntegrityScore: dbl(),
-    inspectionDurationMin: int(),
-    inspectionTimestamp: ts(),
-    requiresJetting: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    handoffDestination: str(),
+    isHandoffComplete: bool(),
+    handedOffAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -253,6 +313,52 @@ export const linkSegmentHasAtmosphereReading = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkSegmentHasInspection = defineLink({
+  apiName: "segmentHasInspection",
+  one: {
+    object: objPipeSegment,
+    metadata: {
+      apiName: "inspectionPasses",
+      displayName: "inspectionPasses",
+      pluralDisplayName: "inspectionPasses",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPipeInspection,
+    metadata: {
+      apiName: "pipeSegment",
+      displayName: "pipeSegment",
+      pluralDisplayName: "pipeSegment",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCrawlerDeployedOnSegment = defineLink({
+  apiName: "crawlerDeployedOnSegment",
+  one: {
+    object: objPipeCrawler,
+    metadata: {
+      apiName: "deployedSegments",
+      displayName: "deployedSegments",
+      pluralDisplayName: "deployedSegments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPipeSegment,
+    metadata: {
+      apiName: "crawlerUnits",
+      displayName: "crawlerUnits",
+      pluralDisplayName: "crawlerUnits",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
 export const linkCampaignTargetsSegment = defineLink({
   apiName: "campaignTargetsSegment",
   one: {
@@ -267,32 +373,9 @@ export const linkCampaignTargetsSegment = defineLink({
   toMany: {
     object: objPipeSegment,
     metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCrawlerExecutesCampaign = defineLink({
-  apiName: "crawlerExecutesCampaign",
-  one: {
-    object: objPipeCrawler,
-    metadata: {
-      apiName: "executedCampaigns",
-      displayName: "executedCampaigns",
-      pluralDisplayName: "executedCampaigns",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCleaningCampaign,
-    metadata: {
-      apiName: "crawler",
-      displayName: "crawler",
-      pluralDisplayName: "crawler",
+      apiName: "cleaningCampaigns",
+      displayName: "cleaningCampaigns",
+      pluralDisplayName: "cleaningCampaigns",
       visibility: "NORMAL",
     },
   },
@@ -313,49 +396,110 @@ export const linkCampaignProducesHandoff = defineLink({
   toMany: {
     object: objEffluentHandoff,
     metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
+      apiName: "cleaningCampaign",
+      displayName: "cleaningCampaign",
+      pluralDisplayName: "cleaningCampaign",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSegmentHasInspection = defineLink({
-  apiName: "segmentHasInspection",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kudamoriPipeCleaningToRepositoryAnchor",
   one: {
-    object: objPipeSegment,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "inspections",
-      displayName: "inspections",
-      pluralDisplayName: "inspections",
+      apiName: "kudamoriPipeCleaningGovernedRecords",
+      displayName: "kudamoriPipeCleaningGovernedRecords",
+      pluralDisplayName: "kudamoriPipeCleaningGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objPipeInspection,
+    object: objPipeSegment,
     metadata: {
-      apiName: "pipeSegment",
-      displayName: "pipeSegment",
-      pluralDisplayName: "pipeSegment",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kudamoriPipeCleaningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kudamoriPipeCleaningDomainItems",
+      displayName: "kudamoriPipeCleaningDomainItems",
+      pluralDisplayName: "kudamoriPipeCleaningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPipeSegment,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionApproveAtmosphereEntry = defineCreateObjectAction({
   objectType: objAtmosphereReading,
   apiName: "approve-atmosphere-entry",
   displayName: "Approve Atmosphere Entry",
-  description: "Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment.",
+  description: "Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     readingId: reqStr(),
-    oxygenPpm: reqDbl(),
+    oxygenPercent: reqDbl(),
     hydrogenSulfidePpm: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteInspectionPass = defineCreateObjectAction({
+  objectType: objPipeInspection,
+  apiName: "complete-inspection-pass",
+  displayName: "Complete Inspection Pass",
+  description: "Marks an inspection pass as completed and records the final result and defect count.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    inspectionId: reqStr(),
+    inspectionResult: reqStr(),
+    defectCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDispatchCrawlerUnit = defineCreateObjectAction({
+  objectType: objPipeCrawler,
+  apiName: "dispatch-crawler-unit",
+  displayName: "Dispatch Crawler Unit",
+  description: "Dispatches a crawler unit to a target pipe segment for cleaning operations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    crawlerId: reqStr(),
+    crawlerModel: reqStr(),
+    batteryLevelPercent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -368,7 +512,7 @@ export const actionLaunchJettingCampaign = defineCreateObjectAction({
   objectType: objCleaningCampaign,
   apiName: "launch-jetting-campaign",
   displayName: "Launch Jetting Campaign",
-  description: "Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp.",
+  description: "Initiates a hydro-jetting campaign against targeted pipe segments.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -383,55 +527,17 @@ export const actionLaunchJettingCampaign = defineCreateObjectAction({
   },
 });
 
-export const actionCompleteInspectionPass = defineCreateObjectAction({
-  objectType: objPipeInspection,
-  apiName: "complete-inspection-pass",
-  displayName: "Complete Inspection Pass",
-  description: "Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    inspectionId: reqStr(),
-    blockageSeverity: reqStr(),
-    structuralIntegrityScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
 export const actionRecordEffluentHandoff = defineCreateObjectAction({
   objectType: objEffluentHandoff,
   apiName: "record-effluent-handoff",
   displayName: "Record Effluent Handoff",
-  description: "Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics.",
+  description: "Records the transfer of captured effluent to the wastewater treatment destination.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     handoffId: reqStr(),
     effluentVolumeLitres: reqDbl(),
-    solidContentPct: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDispatchCrawlerUnit = defineCreateObjectAction({
-  objectType: objPipeCrawler,
-  apiName: "dispatch-crawler-unit",
-  displayName: "Dispatch Crawler Unit",
-  description: "Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    crawlerId: reqStr(),
-    crawlerModel: reqStr(),
-    batteryLevelPct: reqDbl(),
+    handoffDestination: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

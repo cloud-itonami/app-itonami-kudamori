@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveAtmosphereEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     carbonMonoxidePpm: {
       displayName: 'CarbonMonoxidePpm';
       multiplicity: false;
@@ -53,14 +59,26 @@ export namespace approveAtmosphereEntry {
       nullable: false;
       type: 'double';
     };
-    methanePpm: {
-      displayName: 'MethanePpm';
+    isEntryPermitted: {
+      displayName: 'IsEntryPermitted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    methanePercent: {
+      displayName: 'MethanePercent';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    oxygenPpm: {
-      displayName: 'OxygenPpm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    oxygenPercent: {
+      displayName: 'OxygenPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -71,11 +89,11 @@ export namespace approveAtmosphereEntry {
       nullable: false;
       type: 'string';
     };
-    temperatureCelsius: {
-      displayName: 'TemperatureCelsius';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,11 @@ export namespace approveAtmosphereEntry {
   };
 
   /**
-   * Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment.
+   * Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly carbonMonoxidePpm?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -109,13 +129,17 @@ export namespace approveAtmosphereEntry {
 
     readonly hydrogenSulfidePpm: ActionParam.PrimitiveType<'double'>;
 
-    readonly methanePpm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly isEntryPermitted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly oxygenPpm: ActionParam.PrimitiveType<'double'>;
+    readonly methanePercent?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly oxygenPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly readingId: ActionParam.PrimitiveType<'string'>;
 
-    readonly temperatureCelsius?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace approveAtmosphereEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment.
+     * Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveAtmosphereEntry.Params,
@@ -140,12 +164,13 @@ export namespace approveAtmosphereEntry {
 }
 
 /**
- * Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment.
+ * Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} [carbonMonoxidePpm]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -153,17 +178,19 @@ export namespace approveAtmosphereEntry {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} hydrogenSulfidePpm
- * @param {ActionParam.PrimitiveType<"double">} [methanePpm]
- * @param {ActionParam.PrimitiveType<"double">} oxygenPpm
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEntryPermitted]
+ * @param {ActionParam.PrimitiveType<"double">} [methanePercent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} oxygenPercent
  * @param {ActionParam.PrimitiveType<"string">} readingId
- * @param {ActionParam.PrimitiveType<"double">} [temperatureCelsius]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveAtmosphereEntry extends ActionDefinition<approveAtmosphereEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveAtmosphereEntry';
-    description: 'Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment.';
+    description: 'Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits.';
     displayName: 'Approve Atmosphere Entry';
     modifiedEntities: {
       AtmosphereReading: {

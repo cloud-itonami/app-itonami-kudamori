@@ -2,8 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AtmosphereReading } from './AtmosphereReading.js';
-import type { CleaningCampaign } from './CleaningCampaign.js';
 import type { PipeInspection } from './PipeInspection.js';
+import type { PipeCrawler } from './PipeCrawler.js';
+import type { CleaningCampaign } from './CleaningCampaign.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +22,45 @@ import type {
 
 export namespace PipeSegment {
   export type PropertyKeys =
+    | 'blockageSeverity'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspectionTs'
-    | 'pipeDepthM'
+    | 'lastInspectionAt'
+    | 'ontologyVerificationState'
     | 'pipeDiameterMm'
     | 'pipeLengthM'
     | 'pipeMaterial'
+    | 'repositoryAnchorId'
     | 'segmentId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly atmosphereReadings: AtmosphereReading.ObjectSet;
-    readonly campaign: $SingleLinkAccessor<CleaningCampaign>;
-    readonly inspections: PipeInspection.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly cleaningCampaigns: $SingleLinkAccessor<CleaningCampaign>;
+    readonly crawlerUnits: $SingleLinkAccessor<PipeCrawler>;
+    readonly inspectionPasses: PipeInspection.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BlockageSeverity'
+     */
+    readonly blockageSeverity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +94,15 @@ export namespace PipeSegment {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionTs'
+     *   display name: 'LastInspectionAt'
      */
-    readonly lastInspectionTs: $PropType['timestamp'] | undefined;
+    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipeDepthM'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pipeDepthM: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +121,12 @@ export namespace PipeSegment {
      *   display name: 'PipeMaterial'
      */
     readonly pipeMaterial: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +175,7 @@ export interface PipeSegment extends $ObjectTypeDefinition {
     strictProps: PipeSegment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipeSegment';
-    description: 'A discrete section of the sewer or confined-space pipe network that the kudamori crawler can navigate and clean.';
+    description: 'A discrete section of the sewer or confined-space pipe network eligible for robotic cleaning.';
     displayName: 'Pipe Segment';
     icon: {
       type: 'blueprint';
@@ -157,20 +184,35 @@ export interface PipeSegment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       atmosphereReadings: $ObjectMetadata.Link<AtmosphereReading, true>;
-      campaign: $ObjectMetadata.Link<CleaningCampaign, false>;
-      inspections: $ObjectMetadata.Link<PipeInspection, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      cleaningCampaigns: $ObjectMetadata.Link<CleaningCampaign, false>;
+      crawlerUnits: $ObjectMetadata.Link<PipeCrawler, false>;
+      inspectionPasses: $ObjectMetadata.Link<PipeInspection, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BlockageSeverity'
+       */
+      blockageSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +246,15 @@ export interface PipeSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionTs'
+       *   display name: 'LastInspectionAt'
        */
-      lastInspectionTs: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipeDepthM'
+       *   display name: 'OntologyVerificationState'
        */
-      pipeDepthM: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,6 +273,12 @@ export interface PipeSegment extends $ObjectTypeDefinition {
        *   display name: 'PipeMaterial'
        */
       pipeMaterial: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

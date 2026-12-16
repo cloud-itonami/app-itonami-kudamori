@@ -17,17 +17,19 @@ import type {
 
 export namespace PipeInspection {
   export type PropertyKeys =
-    | 'blockageSeverity'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'defectCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionDurationMin'
+    | 'inspectedAt'
     | 'inspectionId'
-    | 'inspectionTimestamp'
-    | 'requiresJetting'
-    | 'structuralIntegrityScore'
+    | 'inspectionNotes'
+    | 'inspectionResult'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,15 +41,21 @@ export namespace PipeInspection {
     /**
      *   property status: active
      *
-     *   display name: 'BlockageSeverity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockageSeverity: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DefectCount'
+     */
+    readonly defectCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +83,9 @@ export namespace PipeInspection {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionDurationMin'
+     *   display name: 'InspectedAt'
      */
-    readonly inspectionDurationMin: $PropType['integer'] | undefined;
+    readonly inspectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +95,27 @@ export namespace PipeInspection {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionTimestamp'
+     *   display name: 'InspectionNotes'
      */
-    readonly inspectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly inspectionNotes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresJetting'
+     *   display name: 'InspectionResult'
      */
-    readonly requiresJetting: $PropType['boolean'] | undefined;
+    readonly inspectionResult: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StructuralIntegrityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly structuralIntegrityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface PipeInspection extends $ObjectTypeDefinition {
     strictProps: PipeInspection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipeInspection';
-    description: 'An inspection pass through a pipe segment to assess blockage, structural integrity, and cleaning readiness.';
-    displayName: 'Pipe Inspection';
+    description: 'A recorded inspection pass of a pipe segment, including visual and sensor data.';
+    displayName: 'Pipe Inspection Pass';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +167,10 @@ export interface PipeInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       pipeSegment: $ObjectMetadata.Link<PipeSegment, false>;
@@ -168,15 +182,21 @@ export interface PipeInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlockageSeverity'
+       *   display name: 'CanonicalTargetId'
        */
-      blockageSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DefectCount'
+       */
+      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +224,9 @@ export interface PipeInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionDurationMin'
+       *   display name: 'InspectedAt'
        */
-      inspectionDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +236,27 @@ export interface PipeInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionTimestamp'
+       *   display name: 'InspectionNotes'
        */
-      inspectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      inspectionNotes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresJetting'
+       *   display name: 'InspectionResult'
        */
-      requiresJetting: $PropertyDef<'boolean', 'nullable', 'single'>;
+      inspectionResult: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StructuralIntegrityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      structuralIntegrityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

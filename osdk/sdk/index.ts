@@ -14,6 +14,8 @@ export {
   AtmosphereReading,
   CleaningCampaign,
   EffluentHandoff,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PipeCrawler,
   PipeInspection,
   PipeSegment,

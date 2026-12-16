@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-atmosphere-entry": {
       "apiName": "approve-atmosphere-entry",
-      "description": "Evaluates the atmosphere reading against safety thresholds and sets isEntryApproved to true if all gas levels are within safe limits, enabling crawler entry into the pipe segment.",
+      "description": "Approves an atmosphere reading for pipe entry when all gas thresholds are within safe limits.",
       "displayName": "Approve Atmosphere Entry",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "carbonMonoxidePpm": {
           "dataType": {
             "type": "double"
@@ -118,21 +127,39 @@
           "required": true,
           "typeClasses": []
         },
-        "methanePpm": {
+        "isEntryPermitted": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "MethanePpm",
+          "displayName": "IsEntryPermitted",
           "required": false,
           "typeClasses": []
         },
-        "oxygenPpm": {
+        "methanePercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "OxygenPpm",
+          "displayName": "MethanePercent",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "oxygenPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OxygenPercent",
           "required": true,
           "typeClasses": []
         },
@@ -145,12 +172,12 @@
           "required": true,
           "typeClasses": []
         },
-        "temperatureCelsius": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TemperatureCelsius",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "complete-inspection-pass": {
       "apiName": "complete-inspection-pass",
-      "description": "Finalizes an inspection by recording blockage severity, structural integrity score, and determining whether hydro-jetting is required.",
+      "description": "Marks an inspection pass as completed and records the final result and defect count.",
       "displayName": "Complete Inspection Pass",
       "operations": [
         {
@@ -187,13 +214,13 @@
         }
       ],
       "parameters": {
-        "blockageSeverity": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlockageSeverity",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,6 +229,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "defectCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DefectCount",
           "required": true,
           "typeClasses": []
         },
@@ -285,12 +321,12 @@
             }
           }
         },
-        "inspectionDurationMin": {
+        "inspectedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "InspectionDurationMin",
+          "displayName": "InspectedAt",
           "required": false,
           "typeClasses": []
         },
@@ -303,31 +339,40 @@
           "required": true,
           "typeClasses": []
         },
-        "inspectionTimestamp": {
+        "inspectionNotes": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "InspectionTimestamp",
+          "displayName": "InspectionNotes",
           "required": false,
           "typeClasses": []
         },
-        "requiresJetting": {
+        "inspectionResult": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequiresJetting",
-          "required": false,
-          "typeClasses": []
-        },
-        "structuralIntegrityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "StructuralIntegrityScore",
+          "displayName": "InspectionResult",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +399,7 @@
     },
     "dispatch-crawler-unit": {
       "apiName": "dispatch-crawler-unit",
-      "description": "Assigns a pipe crawler to a cleaning campaign, verifying battery level, water tank capacity, and operational status before dispatch.",
+      "description": "Dispatches a crawler unit to a target pipe segment for cleaning operations.",
       "displayName": "Dispatch Crawler Unit",
       "operations": [
         {
@@ -363,13 +408,22 @@
         }
       ],
       "parameters": {
-        "batteryLevelPct": {
+        "batteryLevelPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "BatteryLevelPct",
+          "displayName": "BatteryLevelPercent",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "crawlerId": {
@@ -479,30 +533,48 @@
             }
           }
         },
-        "isOperational": {
+        "isDeployed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOperational",
+          "displayName": "IsDeployed",
           "required": false,
           "typeClasses": []
         },
-        "lastMaintenanceTs": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastMaintenanceTs",
-          "required": false,
-          "typeClasses": []
-        },
-        "tankWaterLitres": {
+        "jetPressureBar": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TankWaterLitres",
+          "displayName": "JetPressureBar",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastMaintenanceAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastMaintenanceAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +602,7 @@
     },
     "launch-jetting-campaign": {
       "apiName": "launch-jetting-campaign",
-      "description": "Creates a new cleaning campaign targeting specified pipe segments, setting campaignStatus to active and recording the startedAt timestamp.",
+      "description": "Initiates a hydro-jetting campaign against targeted pipe segments.",
       "displayName": "Launch Jetting Campaign",
       "operations": [
         {
@@ -555,6 +627,24 @@
           "description": "",
           "displayName": "CampaignStatus",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -646,12 +736,12 @@
             }
           }
         },
-        "nozzleDiameterMm": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "NozzleDiameterMm",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -661,6 +751,15 @@
           },
           "description": "",
           "displayName": "PlannedDurationMin",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +805,7 @@
     },
     "record-effluent-handoff": {
       "apiName": "record-effluent-handoff",
-      "description": "Logs the transfer of cleaning effluent from kudamori to the mizuho wastewater treatment system, capturing volume, pH, and solid content metrics.",
+      "description": "Records the transfer of captured effluent to the wastewater treatment destination.",
       "displayName": "Record Effluent Handoff",
       "operations": [
         {
@@ -715,6 +814,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -813,6 +921,24 @@
             }
           }
         },
+        "handedOffAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "HandedOffAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "handoffDestination": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HandoffDestination",
+          "required": true,
+          "typeClasses": []
+        },
         "handoffId": {
           "dataType": {
             "type": "string"
@@ -822,40 +948,31 @@
           "required": true,
           "typeClasses": []
         },
-        "handoffTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "HandoffTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "isApproved": {
+        "isHandoffComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "IsHandoffComplete",
           "required": false,
           "typeClasses": []
         },
-        "phLevel": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PhLevel",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "solidContentPct": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SolidContentPct",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -883,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kudamori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AtmosphereReading": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1015,7 +1124,7 @@
         "aliases": [],
         "apiName": "AtmosphereReading",
         "datasources": [],
-        "description": "A sensor-captured atmospheric measurement taken inside a pipe segment prior to or during crawler entry.",
+        "description": "A sensor-captured atmospheric measurement taken inside a pipe segment prior to entry.",
         "displayName": "Atmosphere Reading",
         "icon": {
           "color": "#2D72D2",
@@ -1025,6 +1134,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AtmosphereReading.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "carbonMonoxidePpm": {
             "dataType": {
               "type": "double"
@@ -1109,24 +1230,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "methanePpm": {
+          "isEntryPermitted": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "MethanePpm",
-            "rid": "ri.AtmosphereReading.methanePpm",
+            "displayName": "IsEntryPermitted",
+            "rid": "ri.AtmosphereReading.isEntryPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "oxygenPpm": {
+          "methanePercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "OxygenPpm",
-            "rid": "ri.AtmosphereReading.oxygenPpm",
+            "displayName": "MethanePercent",
+            "rid": "ri.AtmosphereReading.methanePercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AtmosphereReading.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "oxygenPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OxygenPercent",
+            "rid": "ri.AtmosphereReading.oxygenPercent",
             "status": {
               "type": "active"
             },
@@ -1145,12 +1290,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "temperatureCelsius": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TemperatureCelsius",
-            "rid": "ri.AtmosphereReading.temperatureCelsius",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AtmosphereReading.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1191,7 +1336,7 @@
     "CleaningCampaign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1208,15 +1353,6 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "crawler",
-          "cardinality": "ONE",
-          "displayName": "crawler",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PipeCrawler.crawler-executes-campaign.CleaningCampaign",
-          "objectTypeApiName": "PipeCrawler",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "effluentHandoffs",
           "cardinality": "MANY",
           "displayName": "effluentHandoffs",
@@ -1229,7 +1365,7 @@
         "aliases": [],
         "apiName": "CleaningCampaign",
         "datasources": [],
-        "description": "A planned or in-progress hydro-jetting campaign targeting one or more pipe segments for blockage removal.",
+        "description": "A hydro-jetting campaign targeting one or more pipe segments for blockage removal.",
         "displayName": "Cleaning Campaign",
         "icon": {
           "color": "#2D72D2",
@@ -1257,6 +1393,30 @@
             },
             "displayName": "CampaignStatus",
             "rid": "ri.CleaningCampaign.campaignStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CleaningCampaign.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.CleaningCampaign.completedAt",
             "status": {
               "type": "active"
             },
@@ -1323,12 +1483,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nozzleDiameterMm": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "NozzleDiameterMm",
-            "rid": "ri.CleaningCampaign.nozzleDiameterMm",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CleaningCampaign.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1341,6 +1501,18 @@
             },
             "displayName": "PlannedDurationMin",
             "rid": "ri.CleaningCampaign.plannedDurationMin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CleaningCampaign.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1405,7 +1577,7 @@
     "EffluentHandoff": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1414,9 +1586,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "campaign",
+          "apiName": "cleaningCampaign",
           "cardinality": "ONE",
-          "displayName": "campaign",
+          "displayName": "cleaningCampaign",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CleaningCampaign.campaign-produces-handoff.EffluentHandoff",
           "objectTypeApiName": "CleaningCampaign",
@@ -1427,7 +1599,7 @@
         "aliases": [],
         "apiName": "EffluentHandoff",
         "datasources": [],
-        "description": "A record documenting the transfer of cleaning effluent from kudamori back to the mizuho wastewater treatment system.",
+        "description": "A record documenting the transfer of captured effluent from the cleaning operation to the wastewater treatment system.",
         "displayName": "Effluent Handoff Record",
         "icon": {
           "color": "#2D72D2",
@@ -1437,6 +1609,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EffluentHandoff.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1509,6 +1693,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "handedOffAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "HandedOffAt",
+            "rid": "ri.EffluentHandoff.handedOffAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "handoffDestination": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HandoffDestination",
+            "rid": "ri.EffluentHandoff.handoffDestination",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "handoffId": {
             "dataType": {
               "type": "string"
@@ -1521,48 +1729,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "HandoffTimestamp",
-            "rid": "ri.EffluentHandoff.handoffTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isApproved": {
+          "isHandoffComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.EffluentHandoff.isApproved",
+            "displayName": "IsHandoffComplete",
+            "rid": "ri.EffluentHandoff.isHandoffComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phLevel": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PhLevel",
-            "rid": "ri.EffluentHandoff.phLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EffluentHandoff.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "solidContentPct": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SolidContentPct",
-            "rid": "ri.EffluentHandoff.solidContentPct",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EffluentHandoff.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1603,7 +1799,7 @@
     "PipeCrawler": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1612,11 +1808,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "executedCampaigns",
+          "apiName": "deployedSegments",
           "cardinality": "MANY",
-          "displayName": "executedCampaigns",
-          "linkTypeRid": "ri.PipeCrawler.crawler-executes-campaign.CleaningCampaign",
-          "objectTypeApiName": "CleaningCampaign",
+          "displayName": "deployedSegments",
+          "linkTypeRid": "ri.PipeCrawler.crawler-deployed-on-segment.PipeSegment",
+          "objectTypeApiName": "PipeSegment",
           "status": "ACTIVE"
         }
       ],
@@ -1624,7 +1820,7 @@
         "aliases": [],
         "apiName": "PipeCrawler",
         "datasources": [],
-        "description": "An electric, tazuna-teleoperable in-pipe crawler robot used for navigation and hydro-jetting operations.",
+        "description": "An electric, teleoperable in-pipe crawler robot used for navigation and hydro-jetting.",
         "displayName": "Pipe Crawler Unit",
         "icon": {
           "color": "#2D72D2",
@@ -1634,12 +1830,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "batteryLevelPct": {
+          "batteryLevelPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "BatteryLevelPct",
-            "rid": "ri.PipeCrawler.batteryLevelPct",
+            "displayName": "BatteryLevelPercent",
+            "rid": "ri.PipeCrawler.batteryLevelPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipeCrawler.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1730,36 +1938,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "isDeployed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.PipeCrawler.isOperational",
+            "displayName": "IsDeployed",
+            "rid": "ri.PipeCrawler.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMaintenanceTs": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastMaintenanceTs",
-            "rid": "ri.PipeCrawler.lastMaintenanceTs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tankWaterLitres": {
+          "jetPressureBar": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TankWaterLitres",
-            "rid": "ri.PipeCrawler.tankWaterLitres",
+            "displayName": "JetPressureBar",
+            "rid": "ri.PipeCrawler.jetPressureBar",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastMaintenanceAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastMaintenanceAt",
+            "rid": "ri.PipeCrawler.lastMaintenanceAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipeCrawler.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipeCrawler.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1800,7 +2032,7 @@
     "PipeInspection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1822,8 +2054,8 @@
         "aliases": [],
         "apiName": "PipeInspection",
         "datasources": [],
-        "description": "An inspection pass through a pipe segment to assess blockage, structural integrity, and cleaning readiness.",
-        "displayName": "Pipe Inspection",
+        "description": "A recorded inspection pass of a pipe segment, including visual and sensor data.",
+        "displayName": "Pipe Inspection Pass",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1832,12 +2064,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "blockageSeverity": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlockageSeverity",
-            "rid": "ri.PipeInspection.blockageSeverity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipeInspection.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1850,6 +2082,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.PipeInspection.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defectCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefectCount",
+            "rid": "ri.PipeInspection.defectCount",
             "status": {
               "type": "active"
             },
@@ -1904,12 +2148,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionDurationMin": {
+          "inspectedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "InspectionDurationMin",
-            "rid": "ri.PipeInspection.inspectionDurationMin",
+            "displayName": "InspectedAt",
+            "rid": "ri.PipeInspection.inspectedAt",
             "status": {
               "type": "active"
             },
@@ -1928,36 +2172,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionTimestamp": {
+          "inspectionNotes": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "InspectionTimestamp",
-            "rid": "ri.PipeInspection.inspectionTimestamp",
+            "displayName": "InspectionNotes",
+            "rid": "ri.PipeInspection.inspectionNotes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresJetting": {
+          "inspectionResult": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresJetting",
-            "rid": "ri.PipeInspection.requiresJetting",
+            "displayName": "InspectionResult",
+            "rid": "ri.PipeInspection.inspectionResult",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "structuralIntegrityScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "StructuralIntegrityScore",
-            "rid": "ri.PipeInspection.structuralIntegrityScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipeInspection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipeInspection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1998,7 +2254,7 @@
     "PipeSegment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2015,20 +2271,47 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "campaign",
+          "apiName": "inspectionPasses",
+          "cardinality": "MANY",
+          "displayName": "inspectionPasses",
+          "linkTypeRid": "ri.PipeSegment.segment-has-inspection.PipeInspection",
+          "objectTypeApiName": "PipeInspection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crawlerUnits",
           "cardinality": "ONE",
-          "displayName": "campaign",
+          "displayName": "crawlerUnits",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PipeCrawler.crawler-deployed-on-segment.PipeSegment",
+          "objectTypeApiName": "PipeCrawler",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "cleaningCampaigns",
+          "cardinality": "ONE",
+          "displayName": "cleaningCampaigns",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CleaningCampaign.campaign-targets-segment.PipeSegment",
           "objectTypeApiName": "CleaningCampaign",
           "status": "ACTIVE"
         },
         {
-          "apiName": "inspections",
-          "cardinality": "MANY",
-          "displayName": "inspections",
-          "linkTypeRid": "ri.PipeSegment.segment-has-inspection.PipeInspection",
-          "objectTypeApiName": "PipeInspection",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kudamori-pipe-cleaning-to-repository-anchor.PipeSegment",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kudamori-pipe-cleaning-to-canonical-parent.PipeSegment",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2036,7 +2319,7 @@
         "aliases": [],
         "apiName": "PipeSegment",
         "datasources": [],
-        "description": "A discrete section of the sewer or confined-space pipe network that the kudamori crawler can navigate and clean.",
+        "description": "A discrete section of the sewer or confined-space pipe network eligible for robotic cleaning.",
         "displayName": "Pipe Segment",
         "icon": {
           "color": "#2D72D2",
@@ -2046,6 +2329,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "blockageSeverity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BlockageSeverity",
+            "rid": "ri.PipeSegment.blockageSeverity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipeSegment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2106,24 +2413,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspectionTs": {
+          "lastInspectionAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspectionTs",
-            "rid": "ri.PipeSegment.lastInspectionTs",
+            "displayName": "LastInspectionAt",
+            "rid": "ri.PipeSegment.lastInspectionAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipeDepthM": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PipeDepthM",
-            "rid": "ri.PipeSegment.pipeDepthM",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipeSegment.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2160,6 +2467,18 @@
             },
             "displayName": "PipeMaterial",
             "rid": "ri.PipeSegment.pipeMaterial",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipeSegment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2208,54 +2527,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kudamoriPipeCleaningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kudamoriPipeCleaningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kudamori-pipe-cleaning-to-repository-anchor.PipeSegment",
+          "objectTypeApiName": "PipeSegment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kudamoriPipeCleaningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kudamoriPipeCleaningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kudamori-pipe-cleaning-to-canonical-parent.PipeSegment",
+          "objectTypeApiName": "PipeSegment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKudamori",
-    "description": "Ontology for sewer and confined-space in-pipe cleaning robotics covering atmosphere gating, pipe navigation, hydro-jetting, and effluent handoff to mizuho.",
-    "displayName": "Kudamori Pipe-Keeper Ontology",
+    "description": "Ontology for sewer and confined-space in-pipe cleaning robotics covering atmosphere gating, pipe navigation, hydro-jetting campaigns, and effluent handoff.",
+    "displayName": "Kudamori Pipe-Cleaning Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kudamori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
